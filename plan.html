@@ -62,7 +62,7 @@ function drawList(){var ul=$('#days');ul.textContent='';sorted().filter(function
 var li=el('li',(late(x)?'late':'')+(x.done?' ok':''));li.id='i'+x.id;
 var box=document.createElement('input');box.type='checkbox';box.className='done';box.checked=x.done;box.setAttribute('aria-label','했어요');box.onchange=function(){x.done=box.checked;draw()};li.appendChild(box);
 var d=document.createElement('details');d.open=!!opened[x.id];d.addEventListener('toggle',function(){opened[x.id]=d.open});
-var s=document.createElement('summary');s.appendChild(el('span','when',md(x.d)));s.appendChild(el('span','dot '+tone(x.t)));s.appendChild(el('b','',x.t));if(x.moved)s.appendChild(el('span','moved','미룸 '+x.moved+'회'));var qx=el('button','xdel','✕');qx.title='이 항목 삭제';armDel(qx,x,'✕');s.appendChild(qx);d.appendChild(s);
+var s=document.createElement('summary');s.appendChild(el('span','when',md(x.d)));s.appendChild(el('span','dot '+tone(x.t)));s.appendChild(el('b','',x.t));if(x.moved)s.appendChild(el('span','moved','미룸 '+x.moved+'회'));d.appendChild(s);
 if(x.d>=DATA.deadline&&!x.done)d.appendChild(el('p','warn','마감일 이후 날짜예요.'));
 if(x.steps.length){var steps=el('ul','steps');x.steps.forEach(function(t){steps.appendChild(el('li','',t))});d.appendChild(steps)}
 d.appendChild(field('제목',input('text',x.t,function(v){if(v.trim()){x.t=v.trim().slice(0,60);x.changed=true}})));
