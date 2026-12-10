@@ -66,7 +66,7 @@ if(x.d>=DATA.deadline&&!x.done)d.appendChild(el('p','warn','마감일 이후 날
 if(x.steps.length){var steps=el('ul','steps');x.steps.forEach(function(t){steps.appendChild(el('li','',t))});d.appendChild(steps)}
 d.appendChild(field('제목',input('text',x.t,function(v){if(v.trim()){x.t=v.trim().slice(0,60);x.changed=true}})));
 d.appendChild(field('날짜',input('date',x.d,function(v){move(x,v)})));
-var memo=input('text',x.memo,function(v){x.memo=v.slice(0,200)});memo.maxLength=200;memo.placeholder='주요 결과 (선택)';d.appendChild(field('결과',memo));
+var memo=input('text',x.memo,function(v){x.memo=v.slice(0,60)});memo.maxLength=60;memo.placeholder='주요 결과 (60자까지, 선택)';d.appendChild(field('결과',memo));
 var bar=el('div','tools');if(!x.done){var p=el('button','soft','다음 공부일로 미루기');p.onclick=function(){move(x,nextStudyDay(x.d));draw()};bar.appendChild(p)}
 var del=el('button','soft','삭제');del.onclick=function(){if(confirm('이 항목을 지울까요?')){state.items=state.items.filter(function(y){return y!==x});draw()}};bar.appendChild(del);
 var g=el('a','gcal','＋ Google 캘린더에 추가');g.href=gcal(x);g.target='_blank';g.rel='noopener noreferrer';bar.appendChild(g);d.appendChild(bar);li.appendChild(d);ul.appendChild(li)});
